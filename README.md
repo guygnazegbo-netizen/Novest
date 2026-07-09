@@ -1,5 +1,10 @@
 # Novest — Le copilote de l'investisseur BRVM
 
+> Novest est une plateforme hybride conçue pour démystifier la Bourse Régionale des Valeurs
+> Mobilières (BRVM). C'est un outil double, combinant un espace d'apprentissage immersif et un
+> tableau de bord d'aide à la décision, spécialement pensé pour les débutants et les amateurs
+> d'investissement en Afrique de l'Ouest.
+
 Tableau de bord d'aide à la décision pour les investisseurs particuliers de la Bourse Régionale
 des Valeurs Mobilières (BRVM, Abidjan) : signaux tricolores, portefeuille réel, simulateur
 d'achat, calendrier des dividendes, fiche par action avec graphique interactif, actualités,
