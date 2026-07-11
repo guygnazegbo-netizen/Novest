@@ -58,7 +58,7 @@ export function RefreshButton({ className }: { className?: string }) {
       className={className}
     >
       <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-      Actualiser (IA)
+      Actualiser
     </Button>
   );
 }

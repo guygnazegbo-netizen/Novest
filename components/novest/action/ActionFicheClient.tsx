@@ -143,7 +143,7 @@ export function ActionFicheClient({ ticker }: { ticker: string }) {
             </div>
             {tickerNews.length === 0 ? (
               <p className="text-sm text-ink-muted">
-                Aucune actualité pour {company.ticker}. Utilisez &laquo;&nbsp;Actualiser (IA)&nbsp;&raquo;
+                Aucune actualité pour {company.ticker}. Utilisez &laquo;&nbsp;Actualiser&nbsp;&raquo;
                 depuis l&apos;onglet Actus.
               </p>
             ) : (

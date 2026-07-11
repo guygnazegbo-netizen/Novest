@@ -20,7 +20,7 @@ const MODE_EMPLOI = [
   { icon: GraduationCap, label: "Apprendre", texte: "Comprenez les bases avant d'investir : glossaire, règles d'or, checklist." },
   { icon: Wallet, label: "Catalogue → Portefeuille", texte: "Suivez des valeurs depuis le Catalogue, puis enregistrez vos transactions réelles." },
   { icon: Activity, label: "Fiche action", texte: "Consultez le graphique, le score et vos notes pour chaque société." },
-  { icon: Newspaper, label: "Actualiser (IA)", texte: "Rafraîchissez cours, historiques et actualités en un clic." },
+  { icon: Newspaper, label: "Actualiser", texte: "Rafraîchissez cours, historiques et actualités en un clic." },
   { icon: Calculator, label: "Simulateur", texte: "Testez un montant avant de passer un ordre chez votre SGI." },
 ];
 
