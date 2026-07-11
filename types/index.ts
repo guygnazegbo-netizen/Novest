@@ -53,6 +53,13 @@ export interface JournalNeoEntry {
   texte: string;
 }
 
+export type NewsCategorie =
+  | "marche"
+  | "economie"
+  | "societes"
+  | "dividendes"
+  | "reglementation";
+
 export interface NewsItem {
   id: string;
   date: string;
@@ -61,6 +68,8 @@ export interface NewsItem {
   ticker?: string;
   impact: Impact;
   source: string;
+  categorie?: NewsCategorie;
+  url?: string;
 }
 
 export interface SignalParams {
