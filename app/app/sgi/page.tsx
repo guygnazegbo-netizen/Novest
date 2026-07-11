@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import { Star, ExternalLink } from "lucide-react";
 import { useNovestStore } from "@/lib/store";
-import { ANNUAIRE_SGI, CRITERES_CHOIX_SGI, ETAPES_OUVERTURE_COMPTE } from "@/lib/data/sgi";
+import { ANNUAIRE_SGI, CRITERES_CHOIX_SGI, ETAPES_OUVERTURE_COMPTE, type SGIEntry } from "@/lib/data/sgi";
 import { PAYS_UEMOA } from "@/types";
+import { SGIDetailModal } from "@/components/novest/sgi/SGIDetailModal";
 import {
   Accordion,
   AccordionContent,
@@ -29,6 +30,7 @@ export default function SGIPage() {
 
   const [search, setSearch] = useState("");
   const [pays, setPays] = useState<string>("all");
+  const [selectedSGI, setSelectedSGI] = useState<SGIEntry | null>(null);
 
   const filtered = useMemo(() => {
     return ANNUAIRE_SGI.filter((s) => {
@@ -128,7 +130,20 @@ export default function SGIPage() {
         </div>
         <div className="rounded-lg border border-surface-border bg-surface-card shadow-sm divide-y divide-surface-border">
           {filtered.map((s) => (
-            <div key={s.nom} className="flex items-center justify-between px-4 py-3">
+            <div
+              key={s.nom}
+              onClick={() => setSelectedSGI(s)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedSGI(s);
+                }
+              }}
+              aria-label={`Voir les détails de ${s.nom}`}
+              className="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+            >
               <div>
                 <p className="font-medium text-ink flex items-center gap-1.5">
                   {s.nom === maSGI && <Star className="h-3.5 w-3.5 fill-action-700 text-action-700" />}
@@ -138,12 +153,23 @@ export default function SGIPage() {
                   {s.ville}, {PAYS_UEMOA[s.pays] ?? s.pays} · {s.rattachement}
                 </p>
               </div>
+              <span className="text-xs text-brand font-medium shrink-0 ml-3">Voir le détail →</span>
             </div>
           ))}
           {filtered.length === 0 && (
             <p className="px-4 py-6 text-sm text-ink-muted text-center">Aucune SGI trouvée.</p>
           )}
         </div>
+
+        <SGIDetailModal
+          sgi={selectedSGI}
+          isCurrent={selectedSGI?.nom === maSGI}
+          onClose={() => setSelectedSGI(null)}
+          onSetAsMine={() => {
+            if (selectedSGI) setMaSGI(selectedSGI.nom);
+            setSelectedSGI(null);
+          }}
+        />
         <p className="mt-3 text-xs text-ink-muted flex items-center gap-1">
           Liste indicative et non exhaustive. Pour la liste officielle, consultez
           <a href="https://www.amf-umoa.org" target="_blank" rel="noopener noreferrer" className="text-brand underline inline-flex items-center gap-0.5">
